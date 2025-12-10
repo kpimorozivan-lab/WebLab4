@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts | Supernaturality</title>
+    <link rel="stylesheet" href="CSS/contact.css">
+</head>
+<body>
+    <header>
+        <h1>Supernaturality Portal</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#registration">Registration</a></li>
+                <li><a href="#login">Login</a></li>
+                <li><a href="#feedback">FeedBack</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- === INTRO SECTION === -->
+        <section class="intro-wrapper">
+            <div class="intro-content">
+                <h2>About the Show</h2>
+                <p>
+                    <img src="Images/ContSam4.jpg" alt="Sam Winchester" class="float-left">
+                    Supernatural is an American television series that follows brothers Sam and Dean Winchester. 
+                    The brothers travel across America in a black 1967 Chevy Impala investigating and combating paranormal events and other unexplained occurrences,
+                    many of which are based on American urban legends and folklore, as well as classic supernatural creatures such as vampires, werewolves, and ghosts.
+                </p>
+                <p>
+                    <img src="Images/ContSam5.jpg" alt="Dean Winchester" class="float-right">
+                    The show blends elements of horror, drama, and humor while exploring themes of family, destiny, and sacrifice. 
+                    Its rich mythology and character development have earned it a cult following and a dedicated global fanbase.
+                </p>
+                <p>
+                    Created by Eric Kripke, the series ran for 15 seasons and became one of the longest-running American fantasy shows, 
+                    leaving behind a lasting legacy in pop culture and the hearts of fans worldwide.
+                </p>
+                <img src="Images/ContSam6.jpg" alt="Supernatural Poster" class="center-img">
+            </div>
+            
+            <!-- Права частина: 1/3 - декоративні картинки -->
+            <div class="intro-sidebar">
+                <div class="deco-img deco-img-1">
+                    <img src="Images/ContSam8.jpg" alt="Decorative 1">
+                </div>
+                <div class="deco-img deco-img-2">
+                    <img src="Images/ContSam9.jpg" alt="Decorative 2">
+                </div>
+                <div class="deco-img deco-img-3">
+                    <img src="Images/ContSam10.jpg" alt="Decorative 3">
+                </div>
+            </div>
+        </section>
+
+        <!-- === REGISTRATION FORM === -->
+        <section id="registration" class="form-section">
+            <h2>Hunter Registration</h2>
+            <form>
+                <label for="profilePhoto">Profile Photo:</label>
+                <input type="file" accept="image/*" id="profilePhoto" name="profilePhoto" required>
+                <label>First Name:</label>
+                <input type="text" required>
+
+                <label>Last Name:</label>
+                <input type="text" required>
+
+                <label>Gender:</label>
+                <select required>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Age:</label>
+                <input type="number" min="1" max="100" required>
+
+                <label>Date of Birth:</label>
+                <input type="date" required>
+
+                <label>Country:</label>
+                <input type="text" required>
+
+                <label>Phone / Social Media:</label>
+                <input type="text" placeholder="@yourhandle">
+
+                <label>Email:</label>
+                <input type="email" required>
+
+                <label>Password:</label>
+                <input type="password" required>
+
+                <div class="buttons">
+                    <button type="submit" class="register-btn">Register</button>
+                    <button type="reset" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- === LOGIN FORM === -->
+        <section id="login" class="form-section">
+            <h2>Hunter Login</h2>
+            <div class="avatar">
+                <img src="Images/ContSam7.jpg" alt="Supernatural Poster" class="center-img">
+            </div>
+            <form>
+                <label>Username:</label>
+                <input type="text" required>
+
+                <label>Password:</label>
+                <input type="password" required>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </section>
+
+        <!-- === FEEDBACK === -->
+        <section id="feedback" class="form-section">
+            <h2>Feedback</h2>
+            <form>
+                <label>Your Name:</label>
+                <input type="text" required>
+
+                <label>Email:</label>
+                <input type="email" required>
+
+                <label>Message:</label>
+                <textarea rows="5" required></textarea>
+
+                <button type="submit" class="send-btn">Send</button>
+            </form>
+        </section>
+
+        <!-- === SOCIAL MEDIA === -->
+        <section class="socials">
+            <a href="https://www.instagram.com/jaredpadalecki/" target="_blank" class="circle insta">
+                <img src="Images/inst.jpg" alt="Instagram">
+            </a>
+            <a href="https://www.tiktok.com/@jaredpadalecki" target="_blank" class="circle tiktok">
+                <img src="Images/tiktok.jpg" alt="TikTok">
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Supernaturality | Designed by Ivan Moroz</p>
+    </footer>
+</body>
+</html>

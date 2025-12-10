@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Робота з масивами</title>
+    <link rel="stylesheet" href="CSS/quiz.css">
+    </head>
+    <body>
+    <header>
+        <div class="header-info">
+        <span id="header-student">Студент: Не вказано</span>
+        <span id="header-group">Група: Не вказано</span>
+        </div>
+        <h1>ТЕМА: Форми: валідація та обробка даних</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="auth-screen" class="active">
+        <div class="card">
+            <h2>Вхід до системи тестування</h2>
+            <form id="login-form">
+            <div class="form-group">
+                <label for="username">ПІБ Студента:</label>
+                <input type="text" id="username" required placeholder="Семюел Вільям Вінчестер">
+            </div>
+            <div class="form-group">
+                <label for="groupname">Група:</label>
+                <input type="text" id="groupname" required placeholder="ТК-00">
+            </div>
+            <button type="submit" class="btn">Продовжити</button>
+            </form>
+        </div>
+        </section>
+
+        <section id="difficulty-screen" class="hidden">
+        <div class="card">
+            <h2>Оберіть рівень складності</h2>
+            <p>У кожному рівні буде 10 випадкових питань.</p>
+            <div class="difficulty-buttons">
+            <button class="btn diff-btn" data-level="easy">Початковий</button>
+            <button class="btn diff-btn" data-level="medium">Середній</button>
+            <button class="btn diff-btn" data-level="hard">Складний</button>
+            </div>
+        </div>
+        </section>
+
+        <section id="quiz-screen" class="hidden">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="card">
+            <div class="question-header">
+            <span id="question-number">Питання 1/10</span>
+            <span id="question-type-label" class="badge">Тип</span>
+            </div>
+
+            <div id="question-text" class="question-text">Текст питання...</div>
+            <div id="answer-container" class="answer-container"></div>
+            <button id="next-btn" class="btn">Відповісти</button>
+        </div>
+        </section>
+
+        <section id="result-screen" class="hidden">
+        <div class="card">
+            <h2>Результати тестування</h2>
+            <p class="score-display">
+            Ваш результат: <span id="final-score">0</span> / 10
+            </p>
+            <p id="result-message" style="text-align: center; font-size: 1.1rem; margin: 1rem 0;"></p>
+
+            <button id="restart-btn" class="btn">Пройти ще раз</button>
+
+            <div class="history-section">
+            <h3>Історія проходжень</h3>
+            <div class="table-wrapper">
+                <table class="history-table">
+                <thead>
+                    <tr>
+                    <th>Дата</th>
+                    <th>Студент</th>
+                    <th>Рівень</th>
+                    <th>Бал</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table-body"></tbody>
+                </table>
+            </div>
+            <button id="clear-history-btn" class="btn btn-danger">Очистити історію</button>
+            </div>
+        </div>
+        </section>
+    </main>
+
+    <script src="JS/script.js"></script>
+    </body>
+</html>
