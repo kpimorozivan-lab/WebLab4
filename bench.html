@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supernatural Shop - Classic Style</title>
+    <style>
+        /* --- ОРИГІНАЛЬНИЙ CSS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #eee;
+            background: #000;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #111;
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 2px solid crimson;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            text-shadow: 0 0 15px crimson;
+            color: crimson;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            background: #111;
+            padding: 0.25rem 1rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: clamp(0.75rem, 2vw, 1.1rem);
+            padding: 0.3rem 0.6rem;
+            transition: color 0.3s, background 0.3s;
+            border-radius: 5px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: crimson;
+            background: rgba(220, 20, 60, 0.1);
+        }
+
+        .controls {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid crimson;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            color: crimson;
+            font-weight: bold;
+        }
+
+        .filter-group select {
+            padding: 0.75rem 1rem;
+            background: #111;
+            color: #eee;
+            border: 1px solid crimson;
+            border-radius: 5px;
+            cursor: pointer;
+            min-width: 200px;
+        }
+
+        #loadBtn {
+            padding: 0.75rem 1.5rem;
+            background: crimson;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #loadBtn:hover {
+            background: #b01030;
+            transform: translateY(-2px);
+        }
+
+        #loadBtn:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .loading-indicator {
+            text-align: center;
+            padding: 3rem;
+            display: none;
+        }
+
+        .loading-indicator.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(220, 20, 60, 0.3);
+            border-top-color: crimson;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-indicator p {
+            color: crimson;
+            font-size: 1.2rem;
+        }
+
+        .error-message {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid crimson;
+            border-radius: 10px;
+            color: crimson;
+            text-align: center;
+            display: none;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem 3rem;
+        }
+
+        .product-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid crimson;
+            border-radius: 15px;
+            box-shadow: 0 0 15px crimson;
+            overflow: hidden;
+            transition: transform 0.4s, box-shadow 0.4s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px red;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid crimson;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: #888;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            color: crimson;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            font-weight: bold;
+        }
+
+        .product-description {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .product-price {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .product-rating {
+            color: #ffd700;
+            font-size: 0.9rem;
+        }
+
+        .debug-info {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Winchester Store</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="contact.html">Contacts</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="bench.html">Bench</a></li>
+                <li><a href="lab5.html">lab5</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="controls">
+            <div class="filter-group">
+                <label for="categoryFilter">Category:</label>
+                <select id="categoryFilter">
+                    <option value="all">All categories</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortPrice">Sort by:</label>
+                <select id="sortPrice">
+                    <option value="default">Default</option>
+                    <option value="asc">Price: Low to High</option>
+                    <option value="desc">Price: High to Low</option>
+                </select>
+            </div>
+
+            <button id="loadBtn">Refresh Catalog</button>
+        </div>
+
+        <div id="loadingIndicator" class="loading-indicator">
+            <div class="spinner"></div>
+            <p>Loading gear...</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="debugInfo" class="debug-info"></div>
+        <div id="productsGrid" class="products-grid"></div>
+    </main>
+
+    <script>
+        const supernaturalInventory = [
+            {
+                id: 1,
+                title: "Rock Salt (5kg)",
+                description: "The perfect remedy against ghosts. Purified, coarse-grained.",
+                price: 15.00,
+                rating: 5.0,
+                category: "Protection",
+                thumbnail: "https://italceramik.pl/app/uploads/2024/10/white-gold.jpg"
+            },
+            {
+                id: 2,
+                title: "The Colt (Replica)",
+                description: "The legendary revolver. Bullets not included.",
+                price: 850.00,
+                rating: 4.9,
+                category: "Weapons",
+                thumbnail: "https://static1.srcdn.com/wordpress/wp-content/uploads/2017/10/supernatural-the-colt.jpg"
+            },
+            {
+                id: 3,
+                title: "Plaid Shirt",
+                description: "Classic flannel. A must-have for every hunter.",
+                price: 45.00,
+                rating: 4.7,
+                category: "Clothing",
+                thumbnail: "https://imgcdn.carhartt.com/is/image/Carhartt/EU_106356_B80?fit=constrain,1&wid=798&hei=800&fmt=jpg"
+            },
+            {
+                id: 4,
+                title: "Angel Blade",
+                description: "Effective against angels and demons.",
+                price: 300.00,
+                rating: 4.8,
+                category: "Weapons",
+                thumbnail: "https://www.thepropgallery.com/media/catalog/product/cache/1/image/f9b1b3b86a055a9d42aacc5a91a21a11/t/t/ttegrr555-3.jpg"
+            },
+            {
+                id: 5,
+                title: "Holy Water",
+                description: "Sanctified water in a convenient flask.",
+                price: 25.00,
+                rating: 4.5,
+                category: "Protection",
+                thumbnail: "https://tse2.mm.bing.net/th/id/OIP.jutExCZtyJr29f1OLroc8wHaGI?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+            },
+            {
+                id: 6,
+                title: "'67 Impala (Model)",
+                description: "Model of 'Baby'. Comes with a mini arsenal in the trunk.",
+                price: 120.00,
+                rating: 5.0,
+                category: "Souvenirs",
+                thumbnail: "https://carsguide-res.cloudinary.com/image/upload/f_auto,fl_lossy,q_auto,t_cg_hero_large/v1/editorial/story/hero_image/Supernatural-impala-1001x565p.jpg"
+            }
+        ];
+
+        const productsGrid = document.getElementById('productsGrid');
+        const loadBtn = document.getElementById('loadBtn');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const sortPrice = document.getElementById('sortPrice');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const errorMessage = document.getElementById('errorMessage');
+        const debugInfo = document.getElementById('debugInfo');
+
+        let allProducts = [];
+        let filteredProducts = [];
+
+        function log(message) {
+            console.log(message);
+        }
+
+        // Mock API
+        async function fetchProductsMock() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve([...supernaturalInventory]);
+                }, 800);
+            });
+        }
+
+        async function loadProducts() {
+            try {
+                showLoading(true);
+                hideError();
+                productsGrid.innerHTML = '';
+                loadBtn.disabled = true;
+
+                const data = await fetchProductsMock();
+                
+                allProducts = data;
+                populateCategoryFilter();
+                
+                filteredProducts = [...allProducts];
+                displayProducts(filteredProducts);
+
+            } catch (error) {
+                showError(`Error: ${error.message}`);
+            } finally {
+                showLoading(false);
+                loadBtn.disabled = false;
+            }
+        }
+
+        function displayProducts(products) {
+            productsGrid.innerHTML = '';
+            if (products.length === 0) {
+                productsGrid.innerHTML = '<p style="color: crimson; font-size: 1.2rem; text-align: center; grid-column: 1/-1;">No items found</p>';
+                return;
+            }
+            products.forEach(product => {
+                productsGrid.appendChild(createProductCard(product));
+            });
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            // Truncate description
+            const shortDesc = product.description.length > 80 
+                ? product.description.substring(0, 80) + '...' 
+                : product.description;
+
+            card.innerHTML = `
+                <img src="${product.thumbnail}" alt="${product.title}" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">${product.category}</div>
+                    <h3 class="product-title">${product.title}</h3>
+                    <p class="product-description">${shortDesc}</p>
+                    <div class="product-footer">
+                        <span class="product-price">$${product.price}</span>
+                        <span class="product-rating">⭐ ${product.rating}</span>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function populateCategoryFilter() {
+            const currentSelection = categoryFilter.value;
+            const categories = [...new Set(allProducts.map(p => p.category))];
+            
+            categoryFilter.innerHTML = '<option value="all">All categories</option>';
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categoryFilter.appendChild(option);
+            });
+            if (categories.includes(currentSelection)) categoryFilter.value = currentSelection;
+        }
+
+        function filterProducts() {
+            const selectedCategory = categoryFilter.value;
+            if (selectedCategory === 'all') {
+                filteredProducts = [...allProducts];
+            } else {
+                filteredProducts = allProducts.filter(p => p.category === selectedCategory);
+            }
+            sortProducts();
+        }
+
+        function sortProducts() {
+            const sortValue = sortPrice.value;
+            let sorted = [...filteredProducts];
+            
+            switch(sortValue) {
+                case 'asc': sorted.sort((a, b) => a.price - b.price); break;
+                case 'desc': sorted.sort((a, b) => b.price - a.price); break;
+                case 'default': sorted.sort((a, b) => a.id - b.id); break;
+            }
+            displayProducts(sorted);
+        }
+
+        function showLoading(show) {
+            loadingIndicator.classList.toggle('active', show);
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+
+        function hideError() {
+            errorMessage.style.display = 'none';
+        }
+
+        // Listeners
+        loadBtn.addEventListener('click', loadProducts);
+        categoryFilter.addEventListener('change', filterProducts);
+        sortPrice.addEventListener('change', sortProducts);
+        window.addEventListener('DOMContentLoaded', loadProducts);
+    </script>
+</body>
+</html>

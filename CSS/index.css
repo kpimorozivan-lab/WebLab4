@@ -1,4 +1,3 @@
-/* === BASE === */
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +10,6 @@ body {
     background: #000;
 }
 
-/* === HEADER === */
 header {
     background: #111;
     padding: 0.75rem 0;
@@ -28,7 +26,6 @@ header h1 {
     margin-bottom: 0.25rem;
 }
 
-/* === NAV === Flexbox #1 */
 nav ul {
     display: flex;
     flex-wrap: wrap;
@@ -56,7 +53,6 @@ nav a.active {
     background: rgba(220, 20, 60, 0.1);
 }
 
-/* === INTRO SECTION === */
 .intro {
     background: rgba(0, 0, 0, 0.7);
     border: 1px solid crimson;
@@ -83,7 +79,6 @@ nav a.active {
     margin-bottom: 1rem;
 }
 
-/* === GALLERY === Grid #1 */
 .gallery {
     text-align: center;
     padding: 3rem 1rem;
@@ -98,7 +93,7 @@ nav a.active {
 }
 
 .image-row {
-    display: grid;
+    display: grid;/*  */
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1.5rem;
     max-width: 1200px;
@@ -122,7 +117,6 @@ nav a.active {
     box-shadow: 0 0 25px red;
 }
 
-/* === TABLES === */
 .table-section {
     text-align: center;
     padding: 2.5rem 1rem;
@@ -166,7 +160,6 @@ tr:nth-child(even) {
     background: #1a1a1a;
 }
 
-/* Flexbox #2 для рядків таблиці на мобільних */
 @media (max-width: 768px) {
     table, thead, tbody, th, td, tr {
         display: block;
@@ -204,7 +197,6 @@ tr:nth-child(even) {
     }
 }
 
-/* === FOOTER === */
 footer {
     background: #000;
     color: #aaa;
@@ -214,29 +206,23 @@ footer {
     font-size: clamp(0.8rem, 1.5vw, 1rem);
 }
 
-/* === MEDIA QUERIES === */
-
-/* Медіа-запит #1: Планшети (769px–1024px)*/
 @media (min-width: 769px) and (max-width: 1024px) {
 
     .intro {
-        max-width: 85%;      /* Робимо текстовий блок вужчим */
-        padding: 2rem;       /* Збільшуємо внутрішні відступи */
+        max-width: 85%;     
+        padding: 2rem;       
     }
 
     .image-row {
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        /* Картинки стають трохи більші та адаптивні */
-        gap: 1.25rem;        /* Збільшуємо відстань між елементами */
+        gap: 1.25rem;        
     }
 
     nav ul {
-        gap: 0.75rem;        /* Зменшуємо відстань між пунктами меню */
+        gap: 0.75rem;        
     }
 }
 
-
-/* Медіа-запит #2: Мобільні*/
 @media (max-width: 768px) {
 
     .intro {
@@ -254,8 +240,6 @@ footer {
     }
 }
 
-
-/* Медіа-запит #3: Малі мобільні*/
 @media (max-width: 480px) {
 
     .intro {
